@@ -1,0 +1,15 @@
+---
+- name: Ensure Python venv package is installed
+  become: yes
+  apt:
+    name: python3-venv
+    state: present
+    update_cache: yes
+
+- name: Create a virtual environment for uv
+  command: python3 -m venv /opt/uv_venv
+  args:
+    creates: /opt/uv_venv
+
+- name: Install uv inside the virtual environment
+  command: /opt/uv_venv/bin/pip install uv --break-system-packages

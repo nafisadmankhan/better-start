@@ -1,0 +1,28 @@
+- name: Copy entire project to EC2
+  hosts: better_start
+  become: no
+  tasks:
+    - name: Ensure project directory exists
+      file:
+        path: /home/ubuntu/better-start
+        state: directory
+
+    - name: Copy full project (excluding ansible folder itself)
+      synchronize:
+        src: "{{ playbook_dir }}/.."
+        dest: /home/ubuntu/better-start
+        recursive: yes
+        rsync_opts:
+          - "--exclude=ansible/*.retry"   # optional ignores
+          - "--exclude=ansible/inventory.ini"
+
+- name: Deploy Better Start full stack
+  hosts: better_start
+  become: yes
+  vars:
+    project_root: /home/ubuntu/better-start
+  roles:
+    - common
+    - backend
+    - frontend
+    - worker

@@ -1,0 +1,30 @@
+---
+# Install Node.js (with npm included)
+
+- name: Install dependencies for adding repositories
+  apt:
+    name: ca-certificates
+    state: present
+    update_cache: yes
+
+- name: Download and add NodeSource setup script
+  shell: curl -fsSL https://deb.nodesource.com/setup_18.x | sudo -E bash -
+
+- name: Install Node.js (includes npm)
+  apt:
+    name: nodejs
+    state: present
+
+# Install and run frontend
+
+- name: Install frontend dependencies
+  command: npm install
+  args:
+    chdir: "/home/ubuntu/better-start/frontend"
+
+- name: Build and start Next.js frontend
+  command: npm run dev
+  args:
+    chdir: "/home/ubuntu/better-start/frontend"
+  async: 30
+  poll: 0

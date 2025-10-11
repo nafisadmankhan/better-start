@@ -1,0 +1,12 @@
+---
+- name: Sync backend dependencies with uv
+  command: /opt/uv_venv/bin/uv sync
+  args:
+    chdir: "{{ project_root }}/backend"
+
+- name: Run FastAPI server
+  command: /opt/uv_venv/bin/uv run uvicorn src.main:app --host 0.0.0.0 --port 8000 --reload
+  args:
+    chdir: "{{ project_root }}/backend"
+  async: 30
+  poll: 0

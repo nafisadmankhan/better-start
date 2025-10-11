@@ -1,0 +1,11 @@
+---
+- name: Check if pyproject.toml exists
+  stat:
+    path: "{{ project_root }}/worker/pyproject.toml"
+  register: pyproject_file
+
+- name: Sync worker dependencies with uv
+  command: /opt/uv_venv/bin/uv sync
+  args:
+    chdir: "{{ project_root }}/worker"
+  when: pyproject_file.stat.exists
